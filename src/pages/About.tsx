@@ -71,7 +71,7 @@ const About = () => {
           >
             <h2 className="text-3xl font-bold">Hello! I'm a Full-Stack Developer</h2>
             <p className="text-muted-foreground leading-relaxed">
-              With over more than 2 years of experience in web development, I specialize in building
+              With over 3 years of experience in web development, I specialize in building
               modern, scalable applications. I'm passionate about clean code, user experience,
               and staying up-to-date with the latest technologies.
             </p>
