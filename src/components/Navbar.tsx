@@ -33,11 +33,11 @@ export const Navbar = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass" aria-label="Primary navigation">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="text-xl font-bold gradient-text">
+          <Link to="/" className="text-xl font-bold gradient-text" aria-label="Shinas S — Home">
             Shinas
           </Link>
 
@@ -47,6 +47,7 @@ export const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={isActive(link.path) ? 'page' : undefined}
                 className={`relative text-sm font-medium transition-colors hover:text-accent ${
                   isActive(link.path) ? 'text-accent' : 'text-foreground'
                 }`}
@@ -70,6 +71,7 @@ export const Navbar = () => {
               size="icon"
               onClick={toggleTheme}
               className="rounded-full"
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
               <motion.div
                 initial={false}
@@ -86,6 +88,8 @@ export const Navbar = () => {
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="md:hidden rounded-full"
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>

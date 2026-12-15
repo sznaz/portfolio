@@ -6,7 +6,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import shinassImg from '@/assets/avatarme.png';
+import shinassImg from '@/assets/avatarme.webp';
+import { Seo } from '@/components/Seo';
 
 const About = () => {
   const skillsByCategory = {
@@ -20,6 +21,7 @@ const About = () => {
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <Seo routeKey="about" />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -46,7 +48,16 @@ const About = () => {
             <Card className="overflow-hidden glass">
               <div className="aspect-square bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center relative">
                 {/* <User className="h-32 w-32 text-accent" /> */}
-                <img className='absolute' style={{width: "70%", bottom: "-20px"}} src={shinassImg} alt="avatar" />
+                <img
+                  className='absolute'
+                  style={{ width: "70%", bottom: "-20px" }}
+                  src={shinassImg}
+                  alt="Shinas S — Full-Stack Software Engineer"
+                  width={600}
+                  height={900}
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
             </Card>
           </motion.div>

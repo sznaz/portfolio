@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Project } from '@/data/portfolio';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -12,7 +12,7 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project, index }: ProjectCardProps) => {
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -20,9 +20,9 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
     >
       <Card className="h-full group hover:shadow-lg transition-all duration-300 border-border/50">
         <CardHeader>
-          <CardTitle className="text-xl group-hover:text-accent transition-colors">
+          <h2 className="text-xl font-semibold leading-none tracking-tight group-hover:text-accent transition-colors">
             {project.title}
-          </CardTitle>
+          </h2>
           <CardDescription className="line-clamp-2">
             {project.description}
           </CardDescription>
@@ -78,6 +78,6 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
           </div>
         </CardContent>
       </Card>
-    </motion.div>
+    </motion.article>
   );
 };

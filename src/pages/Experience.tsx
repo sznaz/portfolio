@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { experiences } from "@/data/portfolio";
 import { TimelineItem } from "@/components/TimelineItem";
+import { Seo } from "@/components/Seo";
 import { useEffect } from "react";
 
 const Experience = () => {
@@ -8,7 +9,11 @@ const Experience = () => {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <section
+      aria-label="Work Experience"
+      className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8"
+    >
+      <Seo routeKey="experience" />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <motion.div
@@ -35,7 +40,7 @@ const Experience = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

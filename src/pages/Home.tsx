@@ -3,13 +3,18 @@ import { ArrowRight, Code2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { Seo } from "@/components/Seo";
 
 const Home = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+    <section
+      aria-label="Introduction"
+      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8"
+    >
+      <Seo routeKey="home" />
       <div className="max-w-4xl mx-auto text-center">
         {/* Animated Badge */}
         <motion.div
@@ -89,7 +94,7 @@ const Home = () => {
           className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10"
         />
       </div>
-    </div>
+    </section>
   );
 };
 

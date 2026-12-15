@@ -33,10 +33,17 @@ const AppRoutes = () => {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <AnimatePresence mode="wait">
-        <Suspense fallback={<Loader />}>
-          <Routes location={location} key={location.pathname}>
+      <main id="main-content">
+        <AnimatePresence mode="wait">
+          <Suspense fallback={<Loader />}>
+            <Routes location={location} key={location.pathname}>
             <Route
               path="/"
               element={
@@ -85,9 +92,10 @@ const AppRoutes = () => {
                 </PageTransition>
               }
             />
-          </Routes>
-        </Suspense>
-      </AnimatePresence>
+            </Routes>
+          </Suspense>
+        </AnimatePresence>
+      </main>
       <Footer />
       <ScrollToTop />
     </>

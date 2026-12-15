@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { Seo } from "@/components/Seo";
 import { z } from "zod";
 
 const contactSchema = z.object({
@@ -87,7 +88,11 @@ const Contact = () => {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <section
+      aria-label="Contact Information"
+      className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8"
+    >
+      <Seo routeKey="contact" />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -240,7 +245,7 @@ const Contact = () => {
             {/* Additional Info */}
             <Card className="glass">
               <CardContent className="p-6 space-y-4">
-                <h3 className="text-xl font-semibold">Let's Connect</h3>
+                <h2 className="text-xl font-semibold">Let's Connect</h2>
                 <p className="text-muted-foreground">
                   I'm always interested in hearing about new projects and
                   opportunities. Whether you have a question or just want to say
@@ -259,7 +264,7 @@ const Contact = () => {
           </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,12 +1,20 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
   const socialLinks = [
     { icon: Github, href: 'https://github.com/sznaz', label: 'GitHub' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/shinas-s-9723ba294', label: 'LinkedIn' },
-    // { icon: X, href: 'https://x.com/S14Shinas', label: 'Twitter' },
     { icon: Mail, href: 'mailto:shinasmuhammed12@gmail.com', label: 'Email' },
+  ];
+
+  const footerLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Projects', path: '/projects' },
+    { name: 'Experience', path: '/experience' },
+    { name: 'Contact', path: '/contact' },
   ];
 
   return (
@@ -15,8 +23,21 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Copyright */}
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} All rights reserved.
+            © {new Date().getFullYear()} Shinas S. All rights reserved.
           </p>
+
+          {/* Footer Navigation */}
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-5">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="text-sm text-muted-foreground hover:text-accent transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
@@ -24,8 +45,8 @@ export const Footer = () => {
               <motion.a
                 key={social.label}
                 href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                 aria-label={social.label}
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.95 }}
